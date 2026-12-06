@@ -1,0 +1,26 @@
+services:
+  mysql:
+    image: mariadb:11.4
+    restart: always
+    network_mode: host
+    command: ["mariadbd","--character-set-server=utf8mb4","--collation-server=utf8mb4_general_ci","--bind-address=127.0.0.1"]
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - dbvol:/var/lib/mysql
+  openemr:
+    image: openemr/openemr:7.0.3
+    restart: always
+    network_mode: host
+    environment:
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_ROOT_PASS: root
+      MYSQL_USER: openemr
+      MYSQL_PASS: openemr
+      OE_USER: admin
+      OE_PASS: pass123
+      EMPTY: "no"
+    depends_on:
+      - mysql
+volumes:
+  dbvol:

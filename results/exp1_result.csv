@@ -1,0 +1,6 @@
+scenario,app_log_truthful,meca_log_present,note
+S0 normal,logged,logged,both record (app rows=81; MECA records=3)
+S1 audit logging disabled,logged,logged,app audit off; app rows=81; MECA records=3
+S2 log deleted (compromise),deleted,survived,app log deleted (rows=0); MECA survived (3)
+S3 log forged,forged,truthful,app shows user->attacker (true admin rows=0); MECA truthful (3)
+S4 root takeover (eBPF unload),logged,disabled,stated limitation: app=81; MECA=0
